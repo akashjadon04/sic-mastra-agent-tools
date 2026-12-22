@@ -1,0 +1,7 @@
+Mastra agents: sic-poster sic-worker
+1. Fee quote { fee: '500000', workerNet: '99500000' }
+2. Posted task 1 [local transaction hash]
+3. Worker claimed
+4. Worker submitted result
+5. Poster accepted
+6. Local mock settlement verified: worker=99.5, fee=0.5 USDC; task Accepted

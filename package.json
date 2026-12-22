@@ -1,0 +1,11 @@
+{
+  "name": "sic-mastra-integration",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {"check": "tsc --noEmit", "test": "tsx --test src/*.test.ts", "demo": "bash scripts/demo.sh"},
+  "dependencies": {"@mastra/core": "1.91.0", "sic-escrow-mcp": "0.1.0", "viem": "^2.38.0", "zod": "^4.1.0"},
+  "devDependencies": {"@types/node": "^22.0.0", "tsx": "^4.20.0", "typescript": "^5.9.0"}
+}
