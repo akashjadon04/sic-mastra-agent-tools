@@ -1,7 +1,8 @@
 import { Agent } from "@mastra/core/agent";
+import type { LanguageModelV3 } from "@ai-sdk/provider";
 import { createSicTools } from "./tools.js";
 
-export function createSicAgents(tools: ReturnType<typeof createSicTools>, model: `${string}/${string}`) {
+export function createSicAgents(tools: ReturnType<typeof createSicTools>, model: `${string}/${string}` | LanguageModelV3) {
   return {
     poster: new Agent({
       id: "sic-poster", name: "SIC poster", model,

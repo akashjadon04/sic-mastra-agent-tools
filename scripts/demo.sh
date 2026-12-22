@@ -39,4 +39,5 @@ done
   PRIVATE_KEY=0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80 \
     forge script script/DeployLocal.s.sol:DeployLocal --rpc-url http://127.0.0.1:18545 --broadcast --non-interactive > "$WORK/deploy.log" 2>&1
 ) || { tail -30 "$WORK/deploy.log"; exit 1; }
-SIC_LOCAL_BROADCAST="$SOURCE/broadcast/DeployLocal.s.sol/31337/run-latest.json" "$ROOT/node_modules/.bin/tsx" "$ROOT/src/demo.ts"
+cd "$ROOT"
+SIC_LOCAL_BROADCAST="$SOURCE/broadcast/DeployLocal.s.sol/31337/run-latest.json" node --import tsx src/demo.ts

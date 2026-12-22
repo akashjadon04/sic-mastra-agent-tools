@@ -1,6 +1,10 @@
+
+> sic-mastra-integration@0.1.0 demo
+> bash scripts/demo.sh
+
 Mastra agents: sic-poster sic-worker
 1. Fee quote { fee: '500000', workerNet: '99500000' }
-2. Posted task 1 [local transaction hash]
+2. Posted task 1 0xe96a6ebc17b8b7eb3106d7c9bbb8b8882203d5d6e1b30f938db5a156e9fd4b40
 3. Worker claimed
 4. Worker submitted result
 5. Poster accepted

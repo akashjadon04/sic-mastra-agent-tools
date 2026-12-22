@@ -13,13 +13,13 @@ npm test
 npm run demo
 ```
 
-The demo fetches pinned upstream contracts and dependencies, starts a fresh loopback-only Anvil on port 18545, deploys mock USDC and escrow, and runs the poster and worker tools through posting, claiming, submission and acceptance. It asserts the worker and fee balances and the accepted task status. No real tokens, network wallet or model API key are used. The public Anvil fixtures are for local testing only. The demo refuses other chain IDs and occupied ports.
+The demo fetches pinned upstream contracts and dependencies, starts a fresh loopback-only Anvil on port 18545, and deploys mock USDC and escrow. Two Mastra agents generate tool calls for posting, claiming, submission and acceptance. A deterministic offline model supplies those calls. Mastra validates and executes them. The demo asserts the worker and fee balances and the accepted task status. See [the recorded output](docs/demo-output.txt). No real tokens, network wallet or model API key are used. The public Anvil fixtures are for local testing only. The demo refuses other chain IDs and occupied ports.
 
 ## Integrate
 
 `createSicTools({ reader })` exposes quote, list and read tools. Supply SDK clients and `allowWrites: true` to enable the separate poster and worker tools. Acceptance additionally requires an `approveAcceptance` host callback that checks the submitted result. The demo verifies its hash before accepting. `createSicAgents(tools, "provider/model")` creates two Mastra agents with role-specific tools. The host must configure its model provider separately.
 
-Writes are disabled by default. Base mainnet additionally requires `mainnetOptIn: true` and `SIC_MAINNET=true`, alongside the SDK's own checks. Keep signing keys outside source control and require human approval before enabling writes. The example uses deterministic tool calls, so it does not test live model inference.
+Writes are disabled by default. Base mainnet additionally requires `mainnetOptIn: true` and `SIC_MAINNET=true`, alongside the SDK's own checks. Keep signing keys outside source control and require human approval before enabling writes. The demo uses a scripted model, so it tests agent tool execution without claiming live model inference.
 
 ## Credits and license
 
